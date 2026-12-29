@@ -635,10 +635,85 @@ main{flex:1;min-height:0;position:relative;z-index:3;display:flex;}
   .ms-link span{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .ms-link:hover{border-color:rgba(62,232,255,.5);filter:brightness(1.08);}
   .ms-link:active{transform:scale(.985);}
+  .ms-link.ms-wide{grid-column:1/-1;}
   .ms-foot{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:10px;line-height:1.5;}
   .ms-foot a{color:var(--cyan);text-decoration:none;font-weight:600;border-bottom:1px dashed rgba(62,232,255,.4);}
   .ms-foot a:hover{color:#fff;}
 </style>
+<!-- Studio Lim web-game funnel instrumentation (GA4 G-RQKNPBHQ00) — offline/ad-block safe -->
+<script>
+(function(){
+  var ID='G-RQKNPBHQ00', GAME='hoegwi2000', KEY='hoegwi';
+  var w=window;
+  w.dataLayer=w.dataLayer||[];
+  w.gtag=w.gtag||function(){ w.dataLayer.push(arguments); };
+  var S=w.__SLGA=w.__SLGA||{id:ID,game:GAME,key:KEY,loaded:false,blocked:false,events:[]};
+  function entryUtm(){
+    var o={};
+    try{ var q=new URLSearchParams(w.location.search);
+      ['utm_source','utm_medium','utm_content'].forEach(function(k){ var v=q.get(k); if(v) o[k]=String(v).slice(0,80); });
+    }catch(e){}
+    return o;
+  }
+  S.entry=entryUtm;
+  S.content=function(place,target){ return KEY+'_'+place+'_'+target; };
+  S.track=function(name,params){
+    try{
+      var ev={game:GAME};
+      if(params) for(var k in params) ev[k]=params[k];
+      if(name==='play_start'||name==='ending'){
+        if(ev.utm_content===undefined){
+          var u=entryUtm();
+          ev.in_utm_source=u.utm_source||'direct';
+          ev.in_utm_content=u.utm_content||'';
+        }
+      }
+      S.events.push({name:name,params:ev,t:Date.now()});
+      if(S.events.length>200) S.events.shift();
+      w.gtag('event',name,ev);
+      try{ localStorage.setItem('sl.ga.events.v1', JSON.stringify(S.events.slice(-30))); }catch(e){}
+    }catch(e){}
+  };
+  S.cta=function(place,target,url){
+    var u=String(url||'');
+    if(!/^https?:\/\//i.test(u)) return u;
+    if(/[?&]utm_content=/.test(u)) return u;
+    return u+(u.indexOf('?')>=0?'&':'?')+'utm_source=webgame&utm_medium=cta&utm_content='+encodeURIComponent(S.content(place,target));
+  };
+  S.outbound=function(place,target,url){
+    try{
+      var host='';
+      try{ host=new URL(String(url||''), w.location.href).host; }catch(e){}
+      S.track('outbound_click',{place:place,target:target,host:host,utm_content:S.content(place,target),link_url:String(url||'').slice(0,100)});
+    }catch(e){}
+  };
+  function wire(){
+    try{
+      var as=document.querySelectorAll('a[data-sl-cta]');
+      for(var i=0;i<as.length;i++){
+        var a=as[i];
+        if(a.__slWired) continue; a.__slWired=true;
+        (function(el){
+          var p=(el.getAttribute('data-sl-cta')||'').split(':');
+          el.addEventListener('click',function(){ S.outbound(p[0],p[1],el.href||el.getAttribute('href')||''); },true);
+        })(a);
+      }
+    }catch(e){}
+  }
+  S.wire=wire;
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire); else wire();
+  try{ w.gtag('js', new Date()); w.gtag('config', ID, {anonymize_ip:true, send_page_view:true}); }catch(e){}
+  try{
+    if(navigator.onLine!==false){
+      var sc=document.createElement('script'); sc.async=true;
+      sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ID);
+      sc.onload=function(){ S.loaded=true; };
+      sc.onerror=function(){ S.blocked=true; };
+      document.head.appendChild(sc);
+    } else { S.blocked=true; }
+  }catch(e){ S.blocked=true; }
+})();
+</script>
 </head>
 <body>
 <div id="app">
@@ -691,10 +766,11 @@ main{flex:1;min-height:0;position:relative;z-index:3;display:flex;}
         <button class="btn-primary" id="btnStart">▶ 2000년으로 회귀하기</button>
         <div class="start-meta" id="startMeta">회원가입·설치 없음 · 무료 · 약 3분 · 🔊 사운드 켜짐</div>
         <div class="start-links" aria-label="스튜디오 림 더 보기">
-          <a href="https://ystg22-max.github.io/showreel.html" target="_blank" rel="noopener">🎬 45초 쇼릴</a>
-          <a href="https://ystg22-max.github.io/roi.html" target="_blank" rel="noopener">🧲 무료 15초 시안 진단</a>
-          <a href="https://ystg22-max.github.io/saju/ko/" target="_blank" rel="noopener">🔮 2027 무료 사주</a>
-          <a href="https://studiolimai.itch.io/" target="_blank" rel="noopener">🎮 itch.io 스토어</a>
+          <a href="https://ystg22-max.github.io/showreel.html?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_start_showreel" data-sl-cta="start:showreel" target="_blank" rel="noopener">🎬 45초 쇼릴</a>
+          <a href="https://ystg22-max.github.io/roi.html?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_start_roi" data-sl-cta="start:roi" target="_blank" rel="noopener">🧲 무료 15초 시안 진단</a>
+          <a href="https://ystg22-max.github.io/saju/ko/?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_start_saju" data-sl-cta="start:saju" target="_blank" rel="noopener">🔮 2027 무료 사주</a>
+          <a href="https://studiolimai.itch.io/?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_start_itch" data-sl-cta="start:itch" target="_blank" rel="noopener">🎮 itch.io 스토어</a>
+          <a href="https://ystg22-max.github.io/lantern-tower/?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_start_lantern" data-sl-cta="start:lantern" target="_blank" rel="noopener">🕯️ 야부엉 등불탑</a>
         </div>
         <div class="best-line" id="bestLine" hidden></div>
         <div class="cross-welcome" id="crossWelcome" hidden>🌌 메타버스 쌀먹 허브에서 회귀 2000으로 이동했습니다 · 2000년으로 돌아가 100억에 도전!</div>
@@ -781,7 +857,7 @@ main{flex:1;min-height:0;position:relative;z-index:3;display:flex;}
           </div>
           <div class="cc-desc" id="ccDesc">회귀 코드를 들고 2026년 메타버스 쌀먹 허브로 이동하세요!</div>
           <div class="cc-unlock" id="ccUnlock"></div>
-          <a class="btn-portal" id="btnPortal" href="https://ystg22-max.github.io/ssalmeok-tycoon/?from=regress2000" target="_blank" rel="noopener">🌌 2026년 메타버스 쌀먹 허브로 이동</a>
+          <a class="btn-portal" id="btnPortal" href="https://ystg22-max.github.io/ssalmeok-tycoon/?from=regress2000&utm_source=webgame&utm_medium=cta&utm_content=hoegwi_end_ssalmeok" data-sl-cta="end:ssalmeok" target="_blank" rel="noopener">🌌 2026년 메타버스 쌀먹 허브로 이동</a>
         </div>
         <div class="end-actions">
           <button class="btn-copy" id="btnCopy">📋 결과 복사해서 자랑하기</button>
@@ -795,28 +871,29 @@ main{flex:1;min-height:0;position:relative;z-index:3;display:flex;}
         <div class="support">
           <span class="s-ico">☕</span>
           <div class="s-txt"><b>제작자 응원 · 확장 시나리오 〈1997 IMF 편〉 오픈 준비 중</b><span>재밌었다면 커피 한 잔으로 다음 편을 응원해 주세요</span></div>
-          <a href="https://ko-fi.com/studiolimai" target="_blank" rel="noopener">Ko-fi →</a>
+          <a href="https://ko-fi.com/studiolimai?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_end_kofi" data-sl-cta="end:kofi" target="_blank" rel="noopener">Ko-fi →</a>
         </div>
         <div class="more-studio" aria-label="스튜디오 림 더 보기">
           <div class="ms-head"><b>🎬 스튜디오 림 · 더 즐길거리</b><span>전부 무료 · 가입 없음</span></div>
           <div class="ms-grid">
-            <a class="ms-link" href="https://ystg22-max.github.io/showreel.html" target="_blank" rel="noopener"><b>🎬 45초 쇼릴</b><span>스튜디오 림 공식 쇼룸</span></a>
-            <a class="ms-link" href="https://ystg22-max.github.io/roi.html" target="_blank" rel="noopener"><b>🧲 무료 진단</b><span>15초 시안 · ROI 30초 진단</span></a>
-            <a class="ms-link" href="https://ystg22-max.github.io/saju/ko/" target="_blank" rel="noopener"><b>🔮 2027 무료 사주</b><span>오행 5분 가이드 · PDF</span></a>
-            <a class="ms-link" href="https://studiolimai.itch.io/" target="_blank" rel="noopener"><b>🎮 게임·BGM 스토어</b><span>itch.io 소스·팩 · 무료 게임</span></a>
+            <a class="ms-link" href="https://ystg22-max.github.io/showreel.html?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_end_showreel" data-sl-cta="end:showreel" target="_blank" rel="noopener"><b>🎬 45초 쇼릴</b><span>스튜디오 림 공식 쇼룸</span></a>
+            <a class="ms-link" href="https://ystg22-max.github.io/roi.html?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_end_roi" data-sl-cta="end:roi" target="_blank" rel="noopener"><b>🧲 무료 진단</b><span>15초 시안 · ROI 30초 진단</span></a>
+            <a class="ms-link" href="https://ystg22-max.github.io/saju/ko/?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_end_saju" data-sl-cta="end:saju" target="_blank" rel="noopener"><b>🔮 2027 무료 사주</b><span>오행 5분 가이드 · PDF</span></a>
+            <a class="ms-link" href="https://studiolimai.itch.io/?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_end_itch" data-sl-cta="end:itch" target="_blank" rel="noopener"><b>🎮 게임·BGM 스토어</b><span>itch.io 소스·팩 · 무료 게임</span></a>
+            <a class="ms-link ms-wide" href="https://ystg22-max.github.io/lantern-tower/?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_end_lantern" data-sl-cta="end:lantern" target="_blank" rel="noopener"><b>🕯️ 야부엉 등불탑</b><span>신작 무료 게임 · 40층 등불 쌓기</span></a>
           </div>
           <div class="ms-foot">
-            <a href="https://payhip.com/studiolimai" target="_blank" rel="noopener">스튜디오 림 스토어(Payhip) →</a>
-            <a href="https://studiolim.booth.pm/" target="_blank" rel="noopener">BOOTH →</a>
-            <a href="https://studiolimai.gumroad.com/" target="_blank" rel="noopener">Gumroad →</a>
-            <a href="https://studiolimai.itch.io/1-percent-30-seconds" target="_blank" rel="noopener">무료 게임 「1%만 통과하는 30초」 →</a>
+            <a href="https://payhip.com/studiolimai?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_end_payhip" data-sl-cta="end:payhip" target="_blank" rel="noopener">스튜디오 림 스토어(Payhip) →</a>
+            <a href="https://studiolim.booth.pm/?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_end_booth" data-sl-cta="end:booth" target="_blank" rel="noopener">BOOTH →</a>
+            <a href="https://studiolimai.gumroad.com/?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_end_gumroad" data-sl-cta="end:gumroad" target="_blank" rel="noopener">Gumroad →</a>
+            <a href="https://studiolimai.itch.io/1-percent-30-seconds?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_end_onepct" data-sl-cta="end:onepct" target="_blank" rel="noopener">무료 게임 「1%만 통과하는 30초」 →</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="foot">☕ 제작자 응원 · 다음 시나리오 〈1997 IMF 편〉 준비 중 · <a href="https://ko-fi.com/studiolimai" target="_blank" rel="noopener">Ko-fi에서 응원하기 →</a></footer>
+  <footer class="foot">☕ 제작자 응원 · 다음 시나리오 〈1997 IMF 편〉 준비 중 · <a href="https://ko-fi.com/studiolimai?utm_source=webgame&utm_medium=cta&utm_content=hoegwi_footer_kofi" data-sl-cta="footer:kofi" target="_blank" rel="noopener">Ko-fi에서 응원하기 →</a></footer>
   <div class="fx" id="fx" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status"></div>
 </div>
@@ -1899,6 +1976,7 @@ main{flex:1;min-height:0;position:relative;z-index:3;display:flex;}
     };
     var badge = $('#dailyBadge'); if (badge) badge.hidden = !daily;
     toggleAudioPop(false);
+    if (window.__SLGA) window.__SLGA.track('play_start', { mode: daily ? 'daily' : 'free', daily_key: dailyKey || '' });
     showScreen('play');
     Sfx.play('start');
     requestAnimationFrame(function () {
@@ -1982,8 +2060,9 @@ main{flex:1;min-height:0;position:relative;z-index:3;display:flex;}
     $('#ccDesc').textContent = '받을 보상: ' + ct.reward;
     var cu = $('#ccUnlock');
     if (cu) cu.textContent = '쌀먹 타이쿤 해금: ' + ct.unlock;
-    $('#btnPortal').setAttribute('href', cx.url);
+    $('#btnPortal').setAttribute('href', (window.__SLGA && window.__SLGA.cta) ? window.__SLGA.cta('end', 'ssalmeok', cx.url) : cx.url);
     $('#btnCodeCopy').innerHTML = ic('📋') + ' 코드 복사';
+    if (window.__SLGA) window.__SLGA.track('ending', { grade: grade, assets: Math.round(a), mental: state.mental, love: state.love, turns: state.turn + 1, daily: !!state.daily, tier: cx.tier });
 
     showScreen('end');
     // 엔딩 연출 시퀀스 + 자산 롤링
